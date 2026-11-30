@@ -10,16 +10,19 @@ importers:
     devDependencies:
       '@alessiofrittoli/console':
         specifier: ^1.1.0
-        version: 1.1.0(10d615487d5ad98ea041283657f85222)
+        version: 1.1.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/web-utils@3.0.2(214e651e7cee0c671e21bec6d4269a9b))
       '@alessiofrittoli/date-utils':
         specifier: ^4.3.0
         version: 4.3.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))
+      '@alessiofrittoli/event-emitter':
+        specifier: ^1.8.0
+        version: 1.8.0
       '@alessiofrittoli/exception':
         specifier: ^4.3.0
         version: 4.3.0
       '@alessiofrittoli/fetcher':
         specifier: ^2.2.0
-        version: 2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)
+        version: 2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/event-emitter@1.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)
       '@alessiofrittoli/math-utils':
         specifier: ^3.0.1
         version: 3.0.1(@alessiofrittoli/typed-map@1.1.0)
@@ -88,6 +91,10 @@ packages:
     peerDependencies:
       '@alessiofrittoli/math-utils': ^2.2.0
       '@alessiofrittoli/type-utils': ^2.1.0
+
+  '@alessiofrittoli/event-emitter@1.8.0':
+    resolution: {integrity: sha512-oHgwjnT7qHWtOWdy0C10zoAGslZzisqCISDf5RJpqoUgBTJGyyfTtKeYYGrO8t2y3YBtr+27aGQwi4h7DVKRZw==}
+    engines: {node: '>=24.15.0', pnpm: '>=11.27.1'}
 
   '@alessiofrittoli/exception@4.3.0':
     resolution: {integrity: sha512-NXEz5rM+hkhJnARHYVYEIcP469gPoF3P2qbTX5iDmFMjXyZU2QrEMx5WrhvkuMhWqKd7+XDiPOXgXCQ52SyLUQ==}
@@ -1749,24 +1756,27 @@ snapshots:
 
   '@alessiofrittoli/chain-functions@2.8.0': {}
 
-  '@alessiofrittoli/console@1.1.0(10d615487d5ad98ea041283657f85222)':
+  '@alessiofrittoli/console@1.1.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/web-utils@3.0.2(214e651e7cee0c671e21bec6d4269a9b))':
     dependencies:
       '@alessiofrittoli/math-utils': 3.0.1(@alessiofrittoli/typed-map@1.1.0)
-      '@alessiofrittoli/web-utils': 3.0.2(@alessiofrittoli/date-utils@4.3.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))))(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/fetcher@2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0))(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/typed-map@1.1.0)(@alessiofrittoli/url-utils@4.2.0)
+      '@alessiofrittoli/web-utils': 3.0.2(214e651e7cee0c671e21bec6d4269a9b)
 
   '@alessiofrittoli/date-utils@4.3.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))':
     dependencies:
       '@alessiofrittoli/math-utils': 3.0.1(@alessiofrittoli/typed-map@1.1.0)
       '@alessiofrittoli/type-utils': 2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))
 
+  '@alessiofrittoli/event-emitter@1.8.0': {}
+
   '@alessiofrittoli/exception@4.3.0': {}
 
-  '@alessiofrittoli/fetcher@2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)':
+  '@alessiofrittoli/fetcher@2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/event-emitter@1.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)':
     dependencies:
       '@alessiofrittoli/chain-functions': 2.8.0
       '@alessiofrittoli/node-scripts': 4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)
       '@alessiofrittoli/url-utils': 4.2.0
     optionalDependencies:
+      '@alessiofrittoli/event-emitter': 1.8.0
       '@alessiofrittoli/exception': 4.3.0
       '@alessiofrittoli/math-utils': 3.0.1(@alessiofrittoli/typed-map@1.1.0)
       '@alessiofrittoli/type-utils': 2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))
@@ -1808,11 +1818,11 @@ snapshots:
 
   '@alessiofrittoli/url-utils@4.2.0': {}
 
-  ? '@alessiofrittoli/web-utils@3.0.2(@alessiofrittoli/date-utils@4.3.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))))(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/fetcher@2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0))(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/typed-map@1.1.0)(@alessiofrittoli/url-utils@4.2.0)'
-  : optionalDependencies:
+  '@alessiofrittoli/web-utils@3.0.2(214e651e7cee0c671e21bec6d4269a9b)':
+    optionalDependencies:
       '@alessiofrittoli/date-utils': 4.3.0(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))
       '@alessiofrittoli/exception': 4.3.0
-      '@alessiofrittoli/fetcher': 2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)
+      '@alessiofrittoli/fetcher': 2.2.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/event-emitter@1.8.0)(@alessiofrittoli/exception@4.3.0)(@alessiofrittoli/math-utils@3.0.1(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0))(@alessiofrittoli/type-utils@2.1.0(@alessiofrittoli/chain-functions@2.8.0)(@alessiofrittoli/node-scripts@4.2.0(@alessiofrittoli/tsconfig@1.1.0(typescript@6.0.3))(@alessiofrittoli/typed-map@1.1.0)))(@alessiofrittoli/url-utils@4.2.0)
       '@alessiofrittoli/math-utils': 3.0.1(@alessiofrittoli/typed-map@1.1.0)
       '@alessiofrittoli/typed-map': 1.1.0
       '@alessiofrittoli/url-utils': 4.2.0

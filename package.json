@@ -89,6 +89,7 @@
 	"peerDependencies": {
 		"@alessiofrittoli/console": "^1.1.0",
 		"@alessiofrittoli/date-utils": "^4.3.0",
+		"@alessiofrittoli/event-emitter": "^1.8.0",
 		"@alessiofrittoli/exception": "^4.3.0",
 		"@alessiofrittoli/fetcher": "^2.2.0",
 		"@alessiofrittoli/math-utils": "^3.0.1",
@@ -100,6 +101,9 @@
 			"optional": true
 		},
 		"@alessiofrittoli/date-utils": {
+			"optional": true
+		},
+		"@alessiofrittoli/event-emitter": {
 			"optional": true
 		},
 		"@alessiofrittoli/exception": {
@@ -121,6 +125,7 @@
 	"devDependencies": {
 		"@alessiofrittoli/console": "^1.1.0",
 		"@alessiofrittoli/date-utils": "^4.3.0",
+		"@alessiofrittoli/event-emitter": "^1.8.0",
 		"@alessiofrittoli/exception": "^4.3.0",
 		"@alessiofrittoli/fetcher": "^2.2.0",
 		"@alessiofrittoli/math-utils": "^3.0.1",
