@@ -66,6 +66,7 @@
   - [Validation utilities](#validation-utilities)
   - [Objects utilities](#objects-utilities)
   - [Browser API utilities](#browser-api-utilities)
+    - [`Fullscreen` Class](#fullscreen-class)
     - [Document Picture-in-Picture](#document-picture-in-picture)
     - [Network Information](#network-information)
   - [Device utilities](#device-utilities)
@@ -1978,6 +1979,33 @@ const clickHandler2 = () => {
 ```
 
 </details>
+
+---
+
+##### `Fullscreen` Class
+
+Provides a cross-browser full-screen API for an `HTMLElement`, with an optional `HTMLVideoElement` fallback.
+
+```ts
+import { Fullscreen, FullscreenEvent } from '@alessiofrittoli/web-utils/fullscreen'
+
+const fullscreen = new Fullscreen({
+  target: document.querySelector('#player'),
+  fallbackTarget: document.querySelector('#player video'),
+})
+
+fullscreen.on(FullscreenEvent.Enter, target => {
+  console.log('Entered fullscreen:', target)
+})
+
+fullscreen.on(FullscreenEvent.Exit, target => {
+  console.log('Exited fullscreen:', target)
+})
+
+await fullscreen.toggle()
+```
+
+Pass `fallbackTarget` when a browser supports fullscreen only for video elements. Use `fullscreen.isSupported()` to check availability, and call `fullscreen.destroy()` to remove its event listeners when finished.
 
 ---
 
