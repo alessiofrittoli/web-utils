@@ -31,7 +31,7 @@ export interface FullscreenInitParams {
 	readonly target?: Document | HTMLElement
 	/**
 	 * The `HTMLVideoElement` used as fallback as full-screen target
-	 * when no `mainTarget` is given or current browser/device does not support full-screen mode on `HTMLElement`s.
+	 * when no `target` is given or current browser/device does not support full-screen mode on `HTMLElement`s.
 	 */
 	readonly fallbackTarget?: HTMLVideoElement
 }
@@ -115,7 +115,7 @@ export class Fullscreen extends EventEmitter<FullscreenEventMap> {
 	 *
 	 * @param params An object defining targets.
 	 */
-	public init(params: FullscreenInitParams): this {
+	public init(params: FullscreenInitParams = {}): this {
 		const { target, fallbackTarget } = params
 
 		if (!target && !fallbackTarget && typeof document !== 'undefined') {
