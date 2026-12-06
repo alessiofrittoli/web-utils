@@ -23,7 +23,7 @@ export interface LockManagerOptions {
 	/**
 	 * Defines log level.
 	 *
-	 * @default 'error'
+	 * @default 'warn'
 	 */
 	logLevel?: LogLevel
 }
@@ -42,7 +42,7 @@ export class LockManager {
 	private releaseLock?: () => void
 
 	public constructor(options: LockManagerOptions = {}) {
-		const { logLevel = 'error' } = options
+		const { logLevel = 'warn' } = options
 
 		this.logger = createLogger({ module: 'LockManager' }, logLevel)
 	}
