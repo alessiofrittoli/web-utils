@@ -60,7 +60,7 @@ export interface BroadcastChannelOptions {
 	/**
 	 * Defines log level.
 	 *
-	 * @default 'error'
+	 * @default 'warn'
 	 */
 	logLevel?: LogLevel
 }
@@ -95,12 +95,23 @@ export class BroadcastChannel<
 	 * Unique identifier for this browsing context's channel instance.
 	 *
 	 */
-	public readonly tabId: UUID = randomUUID()
+	private _tabId: UUID = '' as UUID
+	/**
+	 * Unique identifier for this browsing context's channel instance.
+	 *
+	 */
+	public get tabId(): UUID {
+		if (!this._tabId) {
+			this._tabId = randomUUID()
+		}
+		return this._tabId
+	}
+
 	/**
 	 * Tab identifiers discovered in the channel, including this tab.
 	 *
 	 */
-	public readonly tabs: Set<UUID> = new Set([this.tabId])
+	public readonly tabs: Set<UUID> = new Set([this._tabId])
 
 	private pingPongListenersRegistered = false
 
@@ -113,7 +124,7 @@ export class BroadcastChannel<
 	public constructor(name: string, options: BroadcastChannelOptions = {}) {
 		super(name)
 
-		const { logLevel = 'error' } = options
+		const { logLevel = 'warn' } = options
 
 		this.logger = createLogger({ module: 'BroadcastChannel' }, logLevel)
 
@@ -126,7 +137,7 @@ export class BroadcastChannel<
 	 */
 	public destroy(): this {
 		this.close()
-		this.tabs.delete(this.tabId)
+		this.tabs.delete(this._tabId)
 
 		this.unregisterPinPongEventListeners()
 
@@ -143,7 +154,7 @@ export class BroadcastChannel<
 	public override postMessage(message: CombinedEventAction): this {
 		super.postMessage(message)
 
-		this.logger.debug({ senderId: this.tabId, message }, 'post-message sent.')
+		this.logger.debug({ senderId: this._tabId, message }, 'post-message sent.')
 
 		return this
 	}
@@ -196,9 +207,9 @@ export class BroadcastChannel<
 		this.registerPinPongEventListeners()
 
 		this.tabs.clear()
-		this.tabs.add(this.tabId)
+		this.tabs.add(this._tabId)
 
-		this.sendSessionPostMessage({ type: SessionEvent.Ping, payload: [this.tabId] })
+		this.sendSessionPostMessage({ type: SessionEvent.Ping, payload: [this._tabId] })
 
 		await new Promise(resolve => setTimeout(resolve, 10))
 
@@ -211,6 +222,8 @@ export class BroadcastChannel<
 		if (typeof window === 'undefined' || this.pingPongListenersRegistered) {
 			return
 		}
+
+		this._tabId ||= randomUUID()
 
 		super.addEventListener('message', this.onPingPongMessage)
 		window.addEventListener('pagehide', this.onWindowClose, { once: true })
@@ -234,7 +247,7 @@ export class BroadcastChannel<
 	}
 
 	private onWindowClose = (): void => {
-		this.sendSessionPostMessage({ type: SessionEvent.Close, payload: [this.tabId] })
+		this.sendSessionPostMessage({ type: SessionEvent.Close, payload: [this._tabId] })
 		this.close()
 	}
 
@@ -249,14 +262,14 @@ export class BroadcastChannel<
 			payload: [senderId],
 		} = event.data
 
-		this.logger.debug({ type, senderId, currentTabId: this.tabId }, 'Ping-Pong message received.')
+		this.logger.debug({ type, senderId, currentTabId: this._tabId }, 'Ping-Pong message received.')
 
-		if (!senderId || senderId === this.tabId) return
+		if (!senderId || senderId === this._tabId) return
 
 		switch (type) {
 			case SessionEvent.Ping:
 				this.tabs.add(senderId)
-				this.sendSessionPostMessage({ type: SessionEvent.Pong, payload: [this.tabId] })
+				this.sendSessionPostMessage({ type: SessionEvent.Pong, payload: [this._tabId] })
 				break
 			case SessionEvent.Pong:
 				this.tabs.add(senderId)
