@@ -260,3 +260,29 @@ export const cloneStyleSheets = async (styles: Styles): Promise<CloneStyleSheets
 
 	return styleNodes
 }
+
+export type CssFilter =
+	| 'blur'
+	| 'brightness'
+	| 'contrast'
+	| 'drop-shadow'
+	| 'grayscale'
+	| 'hue-rotate'
+	| 'invert'
+	| 'opacity'
+	| 'saturate'
+	| 'sepia'
+	| 'url'
+
+export type Processing = Partial<Record<CssFilter, string>>
+
+export const formatCssFilters = (...args: (Processing | Processing[] | undefined)[]): string[] => {
+	const entries = args.filter(Boolean).flat() as Processing[]
+
+	return entries
+		.map(entry =>
+			Array.from(Object.entries(entry)).map(([filter, value]) => value && `${filter}(${value})`),
+		)
+		.filter(Boolean)
+		.flat()
+}
